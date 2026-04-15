@@ -12,7 +12,7 @@ namespace MyWebService.Controllers
     [ApiController]
     public class PivotController : ControllerBase
     {
-        string ConnectionString = @"Host=localhost;Port=5432;Database=postgres;Username=postgres;Password=Angelin$13;";
+        string ConnectionString = "Enter your connection string";
 
         /// <summary>
         /// Handles the DataManager request and returns data to the client.
@@ -69,8 +69,8 @@ namespace MyWebService.Controllers
         /// <summary>
         /// Inserts a new data item into the data collection.
         /// </summary>
-        /// <param name="value">It contains the new record detail which is need to be inserted.</param>
-        /// <returns>Returns void.</returns>
+        /// <param name="value">Contains the new record details that need to be inserted.</param>
+        /// <returns>Returns the newly created OrderID and the inserted record data.</returns>
         [HttpPost]
         [Route("api/[controller]/Insert")]
         public IActionResult Insert([FromBody] CRUDModel<Orders> value)
@@ -98,12 +98,11 @@ namespace MyWebService.Controllers
             //Add custom logic here if needed and remove above method.
         }
 
-
         /// <summary>
-        /// Update a existing data item from the data collection.
+        /// Updates an existing data item in the data collection.
         /// </summary>
-        /// <param name="value">It contains the updated record detail which is need to be updated.</param>
-        /// <returns>Returns void.</returns>
+        /// <param name="value">Contains the updated record details that need to be saved.</param>
+        /// <returns>Returns the number of rows affected by the update operation.</returns>
         [HttpPost]
         [Route("api/[controller]/Update")]
         public IActionResult Update([FromBody] CRUDModel<Orders> value)
@@ -138,10 +137,10 @@ namespace MyWebService.Controllers
         }
 
         /// <summary>
-        /// Remove a specific data item from the data collection.
+        /// Removes a specific data item from the data collection.
         /// </summary>
-        /// <param name="value">It contains the specific record detail which is need to be removed.</param>
-        /// <return>Returns void.</return>
+        /// <param name="value">Contains the specific record details that need to be deleted.</param>
+        /// <returns>Returns the number of rows affected by the delete operation.</returns>
         [HttpPost]
         [Route("api/[controller]/Remove")]
         public IActionResult Remove([FromBody] CRUDModel<Orders> value)

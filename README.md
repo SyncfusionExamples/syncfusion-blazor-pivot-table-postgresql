@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This repository demonstrates a production-ready pattern for binding a **PostgreSQL** database to the **Syncfusion Blazor Pivot Table**. The sample reads order records stored in a PostgreSQL table and loads them into the Pivot Table so they can be aggregated and analyzed within the Blazor UI.
+This repository demonstrates a production-ready pattern for binding a **PostgreSQL** database to the **Syncfusion [Blazor Pivot Table](https://www.syncfusion.com/blazor-components/blazor-pivot-table)**. The sample reads order records stored in a PostgreSQL table and loads them into the Pivot Table so they can be aggregated and analyzed within the Blazor UI.
 
 The implementation focuses on a clean data-access flow where the Pivot Table works against data loaded from PostgreSQL through the sample application, rather than requiring direct database access from the client.
 
@@ -261,3 +261,12 @@ If CSS or scripts fail to load, check the browser developer tools (F12) for 404 
 ## Full Documentation
 
 For step-by-step guidance on integrating PostgreSQL with the Syncfusion Blazor Pivot Table, including UrlAdaptor configuration, CRUD operations, and database connectivity, see the official [PostgreSQL database binding documentation](https://blazor.syncfusion.com/documentation/pivot-table/connecting-to-data-source/postgresql).
+
+## Support and Feedback
+
+- For general product questions, visit the [Syncfusion Community Forum](https://www.syncfusion.com/forums) or [Syncfusion Support](https://www.syncfusion.com/support).
+- To report an issue specific to this sample, open a GitHub issue in this repository.
+
+## License
+
+This is a Syncfusion sample project provided to demonstrate product usage. Review the [Syncfusion license terms](https://www.syncfusion.com/sales/pricing?category=ui-components) before using Syncfusion components in your own applications.

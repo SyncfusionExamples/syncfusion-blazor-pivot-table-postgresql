@@ -260,7 +260,7 @@ If CSS or scripts fail to load, check the browser developer tools (F12) for 404 
 
 ## Full Documentation
 
-For step-by-step guidance on integrating PostgreSQL with the Syncfusion Blazor Pivot Table, including UrlAdaptor configuration, CRUD operations, and database connectivity, see the official [PostgreSQL database binding documentation](https://blazor.syncfusion.com/documentation/pivot-table/connecting-to-data-source/postgresql).
+For step-by-step guidance on integrating PostgreSQL with the Syncfusion Blazor Pivot Table, including UrlAdaptor configuration, CRUD operations, and database connectivity, see the official [PostgreSQL database binding documentation](https://help.syncfusion.com/grid-sdk/blazor/pivot-table/connecting-to-data-source/postgresql).
 
 ## Support and Feedback
 

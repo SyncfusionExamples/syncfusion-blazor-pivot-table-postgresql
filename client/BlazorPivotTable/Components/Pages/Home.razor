@@ -1,0 +1,52 @@
+﻿@page "/"
+
+@using Syncfusion.Blazor.PivotView
+@using Syncfusion.Blazor.Data
+@using System.Text.Json
+
+<SfPivotView TValue="Order" @ref="Pivot" ShowFieldList="true" Height="100%" Width="100%" ShowGroupingBar="true">
+    <PivotViewDataSourceSettings TValue="Order" ExpandAll=false EnableSorting=true>
+        <SfDataManager Url="https://localhost:7284/api/Pivot" InsertUrl="https://localhost:7284/api/Pivot/Insert" UpdateUrl="https://localhost:7284/api/Pivot/Update" RemoveUrl="https://localhost:7284/api/Pivot/Remove" Adaptor="Syncfusion.Blazor.Adaptors.UrlAdaptor"></SfDataManager>
+        <PivotViewColumns>
+            <PivotViewColumn Name="CustomerID"></PivotViewColumn>
+        </PivotViewColumns>
+        <PivotViewRows>
+            <PivotViewRow Name="ShipCity"></PivotViewRow>
+        </PivotViewRows>
+        <PivotViewValues>
+            <PivotViewValue Name="Freight" Caption="Unit Price"></PivotViewValue>
+        </PivotViewValues>
+    </PivotViewDataSourceSettings>
+     <PivotViewCellEditSettings AllowAdding="true" AllowDeleting="true" AllowEditing="true" Mode=EditMode.Normal></PivotViewCellEditSettings>       
+    <PivotViewEvents TValue="Order" BeginDrillThrough="OnBeginDrillThrough"></PivotViewEvents>
+</SfPivotView>
+
+@code {
+    SfPivotView<Order> Pivot;
+    
+    private void OnBeginDrillThrough(BeginDrillThroughEventArgs args)
+{
+    if (args.GridObj?.Columns != null && args.GridObj.Columns.Count > 0)
+    {
+        for (int i = 0; i < args.GridObj.Columns.Count; i++)
+        {
+            if (args.GridObj.Columns[i].Field == "OrderID")
+            {
+                args.GridObj.Columns[i].IsPrimaryKey = true;
+            }
+            else
+            {
+                args.GridObj.Columns[i].Visible = true;
+            }
+        }
+    }
+}
+    public class Order
+    {
+        public int? OrderID { get; set; }
+        public string CustomerID { get; set; }
+        public int EmployeeID { get; set; }
+        public decimal Freight { get; set; }
+        public string ShipCity { get; set; }
+    }
+}
